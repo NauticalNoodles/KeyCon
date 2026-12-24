@@ -1,4 +1,4 @@
-# PadKeys dictionary, most common first. Sources: google-10000-english (no swears); FrequencyWords en_50k (OpenSubtitles 2018, by hermitdave, CC BY-SA 4.0); hand-picked additions.
+# KeyCon dictionary, most common first. Sources: google-10000-english (no swears); FrequencyWords en_50k (OpenSubtitles 2018, by hermitdave, CC BY-SA 4.0); hand-picked additions.
 the
 you
 i

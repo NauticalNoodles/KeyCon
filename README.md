@@ -1,4 +1,4 @@
-# PadKeys
+# KeyCon
 
 An Android keyboard you can drive with a game controller. Built for handhelds like the Retroid Pocket, and it works with any phone or tablet and a Bluetooth or USB controller.
 
@@ -36,11 +36,11 @@ No Gradle needed. You need JDK 11 or later and the Android SDK (a platform and b
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This writes `PadKeys.apk`. The script makes a local debug signing key (`debug.keystore`) the first time, and that file is kept out of git.
+This writes `KeyCon.apk`. The script makes a local debug signing key (`debug.keystore`) the first time, and that file is kept out of git.
 
 There are also Gradle files (AGP 8.2) if you'd rather open the project in Android Studio.
 
-After installing, open PadKeys and follow the steps on the first card to turn the keyboard on and choose it.
+After installing, open KeyCon and follow the steps on the first card to turn the keyboard on and choose it.
 
 ## Word list credits
 

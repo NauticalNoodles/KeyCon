@@ -70,7 +70,7 @@ for ($j = 0; $j -lt $old.Count; $j++) {
 
 $sorted = $rank.GetEnumerator() | Sort-Object Value, Key | ForEach-Object { $_.Key }
 $lines = New-Object System.Collections.Generic.List[string]
-$lines.Add('# PadKeys dictionary, most common first. Sources: google-10000-english (no swears); FrequencyWords en_50k (OpenSubtitles 2018, by hermitdave, CC BY-SA 4.0); hand-picked additions.')
+$lines.Add('# KeyCon dictionary, most common first. Sources: google-10000-english (no swears); FrequencyWords en_50k (OpenSubtitles 2018, by hermitdave, CC BY-SA 4.0); hand-picked additions.')
 foreach ($w in $sorted) {
   $lines.Add($w)
   if ($display.ContainsKey($w)) { $lines.Add($display[$w]) }   # capitalised spelling right after: sets how it's shown

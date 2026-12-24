@@ -1,4 +1,4 @@
-package dev.padkeys;
+package dev.keycon;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -34,7 +34,7 @@ final class KeyTheme {
     int accent, onAccent, accentDim;
 
     static KeyTheme resolve(Context c) {
-        SharedPreferences p = c.getSharedPreferences(PadKeysService.PREFS, Context.MODE_PRIVATE);
+        SharedPreferences p = c.getSharedPreferences(KeyConService.PREFS, Context.MODE_PRIVATE);
         return of(c, p.getString(PREF_THEME, SYSTEM), p.getInt(PREF_ACCENT, ACCENT_MATERIAL_YOU));
     }
 

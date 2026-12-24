@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "PadKeys"
+rootProject.name = "KeyCon"
 include ':app'

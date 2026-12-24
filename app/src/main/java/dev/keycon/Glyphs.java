@@ -1,4 +1,4 @@
-package dev.padkeys;
+package dev.keycon;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;

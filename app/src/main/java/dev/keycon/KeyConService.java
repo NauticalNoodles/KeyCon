@@ -1,4 +1,4 @@
-package dev.padkeys;
+package dev.keycon;
 
 import android.inputmethodservice.InputMethodService;
 import android.os.Handler;
@@ -30,7 +30,7 @@ import android.view.inputmethod.InputConnection;
  *   R3                   pick the best suggestion
  *   R2 or Options        enter / the field's action (Go, Search, Send...)
  */
-public class PadKeysService extends InputMethodService implements KeyboardView.Listener {
+public class KeyConService extends InputMethodService implements KeyboardView.Listener {
 
     private static final float STICK_ON = 0.55f, STICK_OFF = 0.3f;
     private static final float TRIGGER_ON = 0.6f, TRIGGER_OFF = 0.3f;
@@ -53,7 +53,7 @@ public class PadKeysService extends InputMethodService implements KeyboardView.L
 
     // ---------------------------------------------------------------- lifecycle
 
-    static final String PREFS = "padkeys";
+    static final String PREFS = "keycon";
     static final String PREF_HINTS = "show_hints";          // default off
     static final String PREF_PREDICT = "predictive_text";   // default on
     static final String PREF_ROUNDED = "rounded_keys";      // default off (square keys)

@@ -1,4 +1,4 @@
-package dev.padkeys;
+package dev.keycon;
 
 import android.app.Activity;
 import android.content.Context;
@@ -49,7 +49,7 @@ public class SetupActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        prefs = getSharedPreferences(PadKeysService.PREFS, MODE_PRIVATE);
+        prefs = getSharedPreferences(KeyConService.PREFS, MODE_PRIVATE);
         dp = getResources().getDisplayMetrics().density;
         build();
     }
@@ -120,7 +120,7 @@ public class SetupActivity extends Activity {
         root.setPadding(side, px(28), side, px(32));
 
         // Header
-        TextView title = text("PadKeys", 32, onSurface, false);
+        TextView title = text("KeyCon", 32, onSurface, false);
         title.setPadding(px(8), 0, 0, px(2));
         root.addView(title);
         TextView subtitle = text("Controller keyboard", 15, onSurfaceVariant, false);
@@ -141,7 +141,7 @@ public class SetupActivity extends Activity {
         }
         themeCard.addView(themeRow);
         View roundedRow = switchRow("Rounded keys", "Round the corners of keys and the highlight.",
-                PadKeysService.PREF_ROUNDED, false, this::refreshPickers);
+                KeyConService.PREF_ROUNDED, false, this::refreshPickers);
         roundedRow.setPadding(px(4), px(14), 0, 0);
         themeCard.addView(roundedRow);
         root.addView(themeCard, cardParams());
@@ -170,19 +170,19 @@ public class SetupActivity extends Activity {
         typingCard.addView(divider());
         typingCard.addView(switchRow("Aligned keys in portrait",
                 "Every row on one grid, so up and down move straight between keys.",
-                PadKeysService.PREF_ALIGNED_PORTRAIT, false, null));
+                KeyConService.PREF_ALIGNED_PORTRAIT, false, null));
         typingCard.addView(divider());
         typingCard.addView(switchRow("Aligned keys in landscape",
                 "Same grid for the wide landscape keyboard.",
-                PadKeysService.PREF_ALIGNED_LANDSCAPE, true, null));
+                KeyConService.PREF_ALIGNED_LANDSCAPE, true, null));
         typingCard.addView(divider());
         typingCard.addView(switchRow("Predictive text",
                 "Word suggestions above the keyboard. Learns words you use.",
-                PadKeysService.PREF_PREDICT, true, null));
+                KeyConService.PREF_PREDICT, true, null));
         typingCard.addView(divider());
         typingCard.addView(switchRow("Controller hints",
                 "Show a row of button hints above the keys.",
-                PadKeysService.PREF_HINTS, false, null));
+                KeyConService.PREF_HINTS, false, null));
         root.addView(typingCard, cardParams());
 
         // Controls
@@ -237,17 +237,17 @@ public class SetupActivity extends Activity {
         String head, body, action;
         View.OnClickListener click;
         if (!enabled) {
-            head = "Turn on PadKeys";
-            body = "Allow PadKeys in your keyboard list to start using it.";
+            head = "Turn on KeyCon";
+            body = "Allow KeyCon in your keyboard list to start using it.";
             action = "Open keyboard settings";
             click = v -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
         } else if (!current) {
-            head = "Switch to PadKeys";
-            body = "PadKeys is on but another keyboard is selected.";
+            head = "Switch to KeyCon";
+            body = "KeyCon is on but another keyboard is selected.";
             action = "Choose keyboard";
             click = v -> imm().showInputMethodPicker();
         } else {
-            head = "PadKeys is your keyboard";
+            head = "KeyCon is your keyboard";
             body = "Everything's set. Open any text box and use your controller.";
             action = "Change keyboard";
             click = v -> imm().showInputMethodPicker();
@@ -397,7 +397,7 @@ public class SetupActivity extends Activity {
                     boolean enter = row == 2 && i == n - 1;
                     p.setColor(enter ? t.accent : (row == 2 && i == 0 ? t.special : t.key));
                     r.set(x + gap, top + gap, x + unit - gap, top + rowH - gap);
-                    if (prefs.getBoolean(PadKeysService.PREF_ROUNDED, false)) {
+                    if (prefs.getBoolean(KeyConService.PREF_ROUNDED, false)) {
                         canvas.drawRoundRect(r, px(3), px(3), p);
                     } else {
                         canvas.drawRect(r, p);
@@ -503,7 +503,7 @@ public class SetupActivity extends Activity {
         String[] names = {"Normal", "Large", "Extra large"};
         TextView[] opts = new TextView[names.length];
         Runnable paint = () -> {
-            int cur = prefs.getInt(PadKeysService.PREF_PORTRAIT_SIZE, 0);
+            int cur = prefs.getInt(KeyConService.PREF_PORTRAIT_SIZE, 0);
             for (int i = 0; i < opts.length; i++) {
                 boolean on = i == cur;
                 opts[i].setTextColor(on ? KeyTheme.isLight(primary) ? 0xFF000000 : 0xFFFFFFFF : onSurface);
@@ -518,7 +518,7 @@ public class SetupActivity extends Activity {
             t.setClickable(true);
             t.setFocusable(true);
             t.setOnClickListener(v -> {
-                prefs.edit().putInt(PadKeysService.PREF_PORTRAIT_SIZE, size).apply();
+                prefs.edit().putInt(KeyConService.PREF_PORTRAIT_SIZE, size).apply();
                 paint.run();
                 restartTestInput();
             });

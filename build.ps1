@@ -1,4 +1,4 @@
-# Builds PadKeys.apk straight from the Android SDK tools (no Gradle needed).
+# Builds KeyCon.apk straight from the Android SDK tools (no Gradle needed).
 # Needs: JDK 11+, Android SDK with a platform and build-tools installed.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -19,7 +19,7 @@ if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force "$out\classes", "$out\dex" | Out-Null
 
 # Gradle (AGP 8) wants the package in build.gradle; aapt2 wants it in the manifest.
-$manifest = (Get-Content "$src\AndroidManifest.xml" -Raw) -replace '<manifest ', '<manifest package="dev.padkeys" '
+$manifest = (Get-Content "$src\AndroidManifest.xml" -Raw) -replace '<manifest ', '<manifest package="dev.keycon" '
 [IO.File]::WriteAllText("$out\AndroidManifest.xml", $manifest)
 
 Invoke-Tool "$bt\aapt2.exe" compile --dir "$src\res" -o "$out\res.zip"
@@ -43,10 +43,10 @@ Invoke-Tool "$bt\zipalign.exe" -f 4 "$out\unsigned.apk" "$out\aligned.apk"
 # Local debug signing key (made once, kept next to the project).
 $ks = Join-Path $root 'debug.keystore'
 if (-not (Test-Path $ks)) {
-    Invoke-Tool keytool -genkeypair -keystore $ks -storepass android -keypass android -alias padkeys `
-        -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=PadKeys Debug'
+    Invoke-Tool keytool -genkeypair -keystore $ks -storepass android -keypass android -alias keycon `
+        -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=KeyCon Debug'
 }
 Invoke-Tool "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --key-pass pass:android `
-    --out "$root\PadKeys.apk" "$out\aligned.apk"
+    --out "$root\KeyCon.apk" "$out\aligned.apk"
 
-Write-Host "`nBuilt: $root\PadKeys.apk"
+Write-Host "`nBuilt: $root\KeyCon.apk"

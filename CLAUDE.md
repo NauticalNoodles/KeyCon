@@ -1,14 +1,14 @@
-# PadKeys: notes for working on this project
+# KeyCon: notes for working on this project
 
-Android IME (keyboard) driven by a game controller. Plain Java, no libraries, package `dev.padkeys`, minSdk 21, target 34.
+Android IME (keyboard) driven by a game controller. Plain Java, no libraries, package `dev.keycon`, minSdk 21, target 34.
 
 ## Build and install
 
-- `powershell -ExecutionPolicy Bypass -File build.ps1` builds `PadKeys.apk` with aapt2, javac (`--release 8`), d8 and apksigner. Gradle isn't used. The Gradle files are only for Android Studio, and there is no wrapper.
-- The manifest has no `package` attribute. `build.ps1` adds `package="dev.padkeys"` to a temp copy.
-- `debug.keystore` is a local debug key (store and key password `android`, alias `padkeys`). It is git-ignored. Keep the same file, or installs over the existing app fail with a signature mismatch.
-- Install: `adb install -r PadKeys.apk`, then **always** run `adb shell ime set dev.padkeys/.PadKeysService`. Android falls back to Gboard when the IME process dies.
-- **Never** use `am start -S`. It force-stops the app, which kills the IME. To open settings: `adb shell am start -n dev.padkeys/.SetupActivity`.
+- `powershell -ExecutionPolicy Bypass -File build.ps1` builds `KeyCon.apk` with aapt2, javac (`--release 8`), d8 and apksigner. Gradle isn't used. The Gradle files are only for Android Studio, and there is no wrapper.
+- The manifest has no `package` attribute. `build.ps1` adds `package="dev.keycon"` to a temp copy.
+- `debug.keystore` is a local debug key (store and key password `android`, alias `keycon`, or `padkeys` in a key made before the rename). It is git-ignored. Keep the same file, or installs over the existing app fail with a signature mismatch.
+- Install: `adb install -r KeyCon.apk`, then **always** run `adb shell ime set dev.keycon/.KeyConService`. Android falls back to Gboard when the IME process dies.
+- **Never** use `am start -S`. It force-stops the app, which kills the IME. To open settings: `adb shell am start -n dev.keycon/.SetupActivity`.
 - Screenshots: use `adb shell screencap -p /sdcard/x.png`, then `adb pull`, then `adb shell rm`. Running `adb exec-out screencap > file` in PowerShell corrupts the PNG.
 
 ## Test device
@@ -16,11 +16,11 @@ Android IME (keyboard) driven by a game controller. Plain Java, no libraries, pa
 Retroid Pocket 6, Android 13, 1080x1920, density 369.
 - Its built-in controls show up as "Xbox Wireless Controller", with sources KEYBOARD, GAMEPAD and JOYSTICK. The D-pad reports both BTN_DPAD_* keys and a HAT axis.
 - The ROM forces full-screen (extract) mode in landscape. The fix is the `onUpdateExtractingVisibility` override that calls `setExtractViewShown(false)`.
-- The user is often using the device. Check `adb shell dumpsys window | findstr mCurrentFocus` before injecting any input, and only inject into PadKeys' own screen (its "Try it" box), never into other apps.
+- The user is often using the device. Check `adb shell dumpsys window | findstr mCurrentFocus` before injecting any input, and only inject into KeyCon' own screen (its "Try it" box), never into other apps.
 
-## Code map (`app/src/main/java/dev/padkeys/`)
+## Code map (`app/src/main/java/dev/keycon/`)
 
-- `PadKeysService`: the IME.
+- `KeyConService`: the IME.
   - Controller input: `onKeyDown` handles buttons through the remappable `Controls` map. `onGenericMotionEvent` handles the hat, the left stick (with repeat) and the analog triggers. Triggers are debounced 200 ms against L2/R2 button events.
   - Predictions on/off per field type, auto-shift, punctuation auto-space.
   - Also reads prefs into the view in `onStartInputView`.
@@ -33,7 +33,7 @@ Retroid Pocket 6, Android 13, 1080x1920, density 369.
 - `KeyTheme`: System, Light, Dark and OLED themes, plus accent presets. Accent 0 means Material You (API 31+ system colours).
 - `SetupActivity`: Gboard-style settings screen, built in code.
 
-## Prefs (file `padkeys`)
+## Prefs (file `keycon`)
 
 | Key | Default | Meaning |
 |---|---|---|

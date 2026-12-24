@@ -2,13 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:label="PadKeys"
+        android:label="KeyCon"
         android:icon="@drawable/ic_launcher"
         android:allowBackup="true">
 
         <service
-            android:name=".PadKeysService"
-            android:label="PadKeys"
+            android:name=".KeyConService"
+            android:label="KeyCon"
             android:permission="android.permission.BIND_INPUT_METHOD"
             android:exported="true">
             <intent-filter>
@@ -21,7 +21,7 @@
 
         <activity
             android:name=".SetupActivity"
-            android:label="PadKeys"
+            android:label="KeyCon"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">
